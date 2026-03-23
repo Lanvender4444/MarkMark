@@ -8,7 +8,7 @@ const sampleButton = document.querySelector("#sampleButton");
 const clearButton = document.querySelector("#clearButton");
 const dropzone = document.querySelector("#dropzone");
 const toggleSourceButtons = document.querySelectorAll("#toggleSourceButton, [data-role='toggle-source']");
-const toggleTocButtons = document.querySelectorAll("#toggleTocButton, [data-role='toggle-toc']");
+const toggleTocButtons = document.querySelectorAll("#toggleTocButton, [data-role='toggle-toc'], #tocFoldButton, #tocFoldButtonTop");
 
 const sampleMarkdown = `# MarkMark
 
