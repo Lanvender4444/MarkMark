@@ -310,6 +310,33 @@ button {
   border-color: rgba(168, 79, 36, 0.28);
 }
 
+.toc-jump {
+  padding: 0 4px 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.toc-jump select {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 250, 245, 0.9);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.toc-jump select:hover,
+.toc-jump select:focus {
+  border-color: rgba(168, 79, 36, 0.4);
+}
+
+.toc-jump select option {
+  padding: 4px 8px;
+}
+
 .toc-shell-head h3 {
   margin: 0;
   font-size: 1.05rem;
@@ -695,6 +722,39 @@ button {
 /* 目录激活项高亮 */
 .toc-link.is-active {
   box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* 目录折叠后的展开按钮 */
+.toc-expand-btn {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 64px;
+  border: 1px solid var(--border-strong);
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+  background: var(--panel-strong);
+  color: var(--accent-strong);
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 4px 0 16px rgba(49, 31, 19, 0.1);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+}
+
+.toc-expand-btn:hover {
+  background: var(--accent-soft);
+  width: 36px;
+}
+
+.app-shell.toc-collapsed .toc-expand-btn {
+  display: flex;
 }
 
 @media (max-width: 1200px) {

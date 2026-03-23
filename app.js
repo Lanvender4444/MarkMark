@@ -9,6 +9,8 @@ const clearButton = document.querySelector("#clearButton");
 const dropzone = document.querySelector("#dropzone");
 const toggleSourceButtons = document.querySelectorAll("#toggleSourceButton, [data-role='toggle-source']");
 const toggleTocButtons = document.querySelectorAll("#toggleTocButton, [data-role='toggle-toc'], #tocFoldButton, #tocFoldButtonTop");
+const tocExpandButton = document.querySelector("#tocExpandButton");
+const tocJumpSelect = document.querySelector("#tocJumpSelect");
 
 const sampleMarkdown = `# MarkMark
 
@@ -413,12 +415,32 @@ function updateToc(headings) {
   if (!headings.length) {
     toc.innerHTML = '<p class="toc-empty">文档暂无可导航的标题</p>';
     activeHeadingId = "";
+    updateTocJumpSelect([]);
     return;
   }
 
   toc.innerHTML = renderTocTree(buildTocTree(headings));
+  updateTocJumpSelect(headings);
 
   syncActiveHeading();
+}
+
+function updateTocJumpSelect(headings) {
+  if (!tocJumpSelect) return;
+  
+  const currentValue = tocJumpSelect.value;
+  tocJumpSelect.innerHTML = '<option value="">快速跳转...</option>';
+  
+  headings.forEach((heading) => {
+    const option = document.createElement("option");
+    option.value = heading.id;
+    option.textContent = "  ".repeat(heading.level - 1) + heading.text;
+    tocJumpSelect.appendChild(option);
+  });
+  
+  if (currentValue && document.getElementById(currentValue)) {
+    tocJumpSelect.value = currentValue;
+  }
 }
 
 function syncToggleButtons() {
@@ -428,7 +450,12 @@ function syncToggleButtons() {
     button.setAttribute("aria-pressed", String(isSourceCollapsed));
   });
   toggleTocButtons.forEach((button) => {
-    button.textContent = isTocCollapsed ? "展开目录" : "折叠目录";
+    // 图标按钮显示 «/»，文字按钮显示"折叠目录"/"展开目录"
+    if (button.id === "tocFoldButton") {
+      button.textContent = isTocCollapsed ? "展开目录" : "折叠目录";
+    } else {
+      button.textContent = isTocCollapsed ? "»" : "«";
+    }
     button.classList.toggle("is-active", isTocCollapsed);
     button.setAttribute("aria-pressed", String(isTocCollapsed));
   });
@@ -871,6 +898,48 @@ toggleTocButtons.forEach((button) => {
     setTocCollapsedState(!isTocCollapsed);
   });
 });
+
+if (tocExpandButton) {
+  tocExpandButton.addEventListener("click", () => {
+    setTocCollapsedState(false);
+  });
+}
+
+if (tocJumpSelect) {
+  tocJumpSelect.addEventListener("change", (e) => {
+    const targetId = e.target.value;
+    if (!targetId) return;
+    
+    const target = document.getElementById(targetId);
+    if (!target || !preview.contains(target)) return;
+    
+    expandTocAncestors(targetId);
+    expandAncestorSections(target);
+    const scrollContainer = getReadingScrollContainer();
+
+    if (scrollContainer === preview) {
+      const previewRect = preview.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const nextTop = preview.scrollTop + (targetRect.top - previewRect.top) - 24;
+
+      preview.scrollTo({
+        top: Math.max(nextTop, 0),
+        behavior: "smooth",
+      });
+    } else {
+      const scroller = document.scrollingElement || document.documentElement;
+      const nextTop = scroller.scrollTop + target.getBoundingClientRect().top - 24;
+
+      window.scrollTo({
+        top: Math.max(nextTop, 0),
+        behavior: "smooth",
+      });
+    }
+
+    setActiveHeading(targetId);
+    tocJumpSelect.value = "";
+  });
+}
 
 ["dragenter", "dragover"].forEach((eventName) => {
   dropzone.addEventListener(eventName, (event) => {

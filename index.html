@@ -23,24 +23,30 @@
             <span>打开 Markdown</span>
           </label>
           <button id="toggleSourceButton" type="button" class="ghost">折叠源码</button>
-          <button id="toggleTocButton" type="button" class="ghost">折叠目录</button>
+          <button id="tocFoldButton" type="button" class="ghost">折叠目录</button>
           <button id="sampleButton" type="button">载入示例</button>
           <button id="clearButton" type="button" class="ghost">清空</button>
         </div>
       </header>
 
       <main class="workspace">
+        <button id="tocExpandButton" type="button" class="toc-expand-btn" title="展开目录">»</button>
         <section class="panel toc-panel" aria-label="文档目录面板">
           <div class="toc-shell">
             <div class="toc-shell-head">
               <h3>目录</h3>
-              <button id="tocFoldButtonTop" type="button" class="ghost" title="折叠目录">−</button>
+              <button id="tocFoldButtonTop" type="button" class="ghost" title="折叠目录">折叠目录</button>
+            </div>
+            <div class="toc-jump">
+              <select id="tocJumpSelect" aria-label="快速跳转">
+                <option value="">快速跳转...</option>
+              </select>
             </div>
             <div class="toc-scroll" id="tocScroll">
               <nav id="toc" class="toc" aria-label="文档目录"></nav>
             </div>
             <div class="toc-footer">
-              <button id="tocFoldButton" type="button" class="ghost">折叠目录</button>
+              <button id="tocFoldButton" type="button" class="ghost" title="折叠目录">折叠目录</button>
             </div>
           </div>
         </section>
@@ -67,7 +73,7 @@
               <p id="docMeta">等待内容加载</p>
             </div>
             <button type="button" class="ghost panel-toggle" data-role="toggle-source">折叠源码</button>
-            <button type="button" class="ghost panel-toggle" data-role="toggle-toc">折叠目录</button>
+            <button type="button" class="ghost panel-toggle" data-role="toggle-toc" title="折叠目录">«</button>
           </div>
 
           <article id="preview" class="markdown-body">
