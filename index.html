@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MarkMark | 轻量 Markdown 阅读器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">M</span>
+          <div>
+            <h1>MarkMark</h1>
+            <p>轻量、快速、零依赖的 Markdown 在线阅读界面</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="file-picker">
+            <input id="fileInput" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" />
+            <span>打开 Markdown</span>
+          </label>
+          <button id="toggleSourceButton" type="button" class="ghost">折叠源码</button>
+          <button id="toggleTocButton" type="button" class="ghost">折叠目录</button>
+          <button id="sampleButton" type="button">载入示例</button>
+          <button id="clearButton" type="button" class="ghost">清空</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel toc-panel" aria-label="文档目录面板">
+          <div class="toc-shell">
+            <div class="toc-shell-head">
+              <h3>目录</h3>
+              <p>点击标题可跳转，点击 ▾ 可折叠章节</p>
+            </div>
+            <div class="toc-scroll" id="tocScroll">
+              <nav id="toc" class="toc" aria-label="文档目录"></nav>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel editor-panel">
+          <div class="panel-head">
+            <h2>Markdown</h2>
+            <p>支持粘贴内容、拖拽文件或通过地址参数 `?src=...` 加载远程文档。</p>
+          </div>
+
+          <div class="dropzone" id="dropzone">
+            <textarea
+              id="markdownInput"
+              spellcheck="false"
+              placeholder="# 开始阅读&#10;&#10;把 Markdown 粘贴到这里，或拖入一个 .md 文件。"
+            ></textarea>
+          </div>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="panel-head preview-head">
+            <div>
+              <h2>阅读视图</h2>
+              <p id="docMeta">等待内容加载</p>
+            </div>
+            <button type="button" class="ghost panel-toggle" data-role="toggle-source">折叠源码</button>
+            <button type="button" class="ghost panel-toggle" data-role="toggle-toc">折叠目录</button>
+          </div>
+
+          <article id="preview" class="markdown-body">
+            <div class="empty-state">
+              <h3>准备就绪</h3>
+              <p>输入 Markdown 后，这里会即时渲染成易读的文章视图。</p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
